@@ -4,6 +4,14 @@ Sitio interactivo para Matemática de 5.º grado de Córdoba, Argentina. **La ap
 
 Incluye 4 mundos, 20 microtutoriales, 48 desafíos autocorregibles, hasta 3 intentos por consigna, pistas e intento guiado, registro de desempeño, informes curriculares y opción **Guardar como PDF / Imprimir**.
 
+## Pruebas
+
+Sin dependencias externas:
+
+```bash
+node --test tests/*.test.mjs
+```
+
 ## Publicación en GitHub Pages
 
 1. Abrí **Settings → Pages** en este repositorio.
