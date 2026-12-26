@@ -1,0 +1,40 @@
+{
+  "id": "fixture-valid",
+  "kind": "generic",
+  "policy": {
+    "expectedCounts": {
+      "demo/1": 2,
+      "demo/2": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "number",
+      "world": "demo",
+      "difficulty": 1,
+      "prompt": "2 + 2",
+      "answer": 5,
+      "expected": 4
+    },
+    {
+      "id": "Q2",
+      "type": "choice",
+      "world": "demo",
+      "difficulty": 1,
+      "prompt": "Longitud mayor",
+      "options": ["75 mm", "8 cm", "7 cm"],
+      "answer": "8 cm",
+      "expected": "8 cm"
+    },
+    {
+      "id": "Q3",
+      "type": "number",
+      "world": "demo",
+      "difficulty": 2,
+      "prompt": "4 * 1.25",
+      "answer": 5,
+      "expr": {"op": "mul", "args": [4, 1.25]}
+    }
+  ]
+}

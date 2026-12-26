@@ -1,0 +1,10 @@
+{
+  "id": "session-ok",
+  "timerMs": 120000,
+  "timerLimitMs": 600000,
+  "score": 5,
+  "records": [
+    {"id": "Q1", "score": 3, "attempts": 1, "hints": 0, "elapsedMs": 8000},
+    {"id": "Q2", "score": 2, "attempts": 2, "hints": 0, "elapsedMs": 15000}
+  ]
+}

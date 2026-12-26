@@ -1,0 +1,16 @@
+{
+  "id": "fixture-duplicate-options",
+  "kind": "generic",
+  "questions": [
+    {
+      "id": "D1",
+      "type": "choice",
+      "world": "demo",
+      "difficulty": 1,
+      "prompt": "Elegí la medida correcta",
+      "options": ["8 cm", "8 cm", "7 cm"],
+      "answer": "8 cm",
+      "expected": "8 cm"
+    }
+  ]
+}
