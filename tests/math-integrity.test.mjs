@@ -6,6 +6,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {answersEqual,canonicalAnswer,exactNumericEqual,parseExactNumber} from '../lib/math-integrity/exact.mjs';
+import crypto from 'node:crypto';
 import {digestOf,sha256Hex} from '../lib/math-integrity/canonical.mjs';
 import {escapeHtml,renderHtml,renderJson} from '../lib/math-integrity/report.mjs';
 import {verifyAll,verifyBank} from '../lib/math-integrity/verify.mjs';
@@ -173,6 +174,47 @@ test('CLI exit codes distinguish pass, violation and invalid input',()=>{
     const drifted=runCli(['--root',tmp,'--bank','wrong-answer.json','--baseline','baseline.json','--fail-on-regression','--format','markdown']);
     assert.equal(drifted.status,1);
     assert.match(drifted.stdout,/ANSWER_REGRESSION|NEWLY_BROKEN|MISSING_QUESTION|FAIL/);
+  }finally{
+    fs.rmSync(tmp,{recursive:true,force:true});
+  }
+});
+
+function fileSha256(filePath){
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+}
+
+test('--out refuses to overwrite bank, session, or baseline via same path or hard link',()=>{
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'math-integrity-out-'));
+  try{
+    const bankPath=path.join(tmp,'valid-bank.json');
+    const sessionPath=path.join(tmp,'valid-session.json');
+    fs.writeFileSync(bankPath,fs.readFileSync(path.join(FIXTURES,'valid-bank.json')));
+    fs.writeFileSync(sessionPath,fs.readFileSync(path.join(FIXTURES,'valid-session.json')));
+    const made=runCli(['--root',tmp,'--bank','valid-bank.json','--format','json','--out','baseline.json']);
+    assert.equal(made.status,0,made.stderr);
+    const baselinePath=path.join(tmp,'baseline.json');
+
+    const cases=[
+      {label:'bank-same-path',args:['--root',tmp,'--bank','valid-bank.json','--out','valid-bank.json'],file:bankPath},
+      {label:'session-same-path',args:['--root',tmp,'--bank','valid-bank.json','--session','valid-session.json','--out','valid-session.json'],file:sessionPath},
+      {label:'baseline-same-path',args:['--root',tmp,'--bank','valid-bank.json','--baseline','baseline.json','--out','baseline.json'],file:baselinePath}
+    ];
+
+    fs.linkSync(bankPath,path.join(tmp,'bank-hardlink.json'));
+    fs.linkSync(sessionPath,path.join(tmp,'session-hardlink.json'));
+    fs.linkSync(baselinePath,path.join(tmp,'baseline-hardlink.json'));
+    cases.push(
+      {label:'bank-hardlink',args:['--root',tmp,'--bank','valid-bank.json','--out','bank-hardlink.json'],file:bankPath},
+      {label:'session-hardlink',args:['--root',tmp,'--bank','valid-bank.json','--session','valid-session.json','--out','session-hardlink.json'],file:sessionPath},
+      {label:'baseline-hardlink',args:['--root',tmp,'--bank','valid-bank.json','--baseline','baseline.json','--out','baseline-hardlink.json'],file:baselinePath}
+    );
+
+    for(const item of cases){
+      const before=fileSha256(item.file);
+      const result=runCli(item.args);
+      assert.equal(result.status,2,`${item.label}: ${result.stderr||result.stdout}`);
+      assert.equal(fileSha256(item.file),before,`${item.label} input was modified`);
+    }
   }finally{
     fs.rmSync(tmp,{recursive:true,force:true});
   }
