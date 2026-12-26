@@ -1,0 +1,9 @@
+{
+  "id": "session-oob",
+  "timerMs": 900000,
+  "timerLimitMs": 600000,
+  "score": 99,
+  "records": [
+    {"id": "Q1", "score": 9, "attempts": 8, "hints": 40, "elapsedMs": 900000}
+  ]
+}

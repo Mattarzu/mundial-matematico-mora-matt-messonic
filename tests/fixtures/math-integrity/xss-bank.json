@@ -1,0 +1,16 @@
+{
+  "id": "fixture-xss",
+  "kind": "generic",
+  "questions": [
+    {
+      "id": "<script>alert(1)</script>",
+      "type": "choice",
+      "world": "demo",
+      "difficulty": 1,
+      "prompt": "<script>alert(1)</script>",
+      "options": ["<img src=x onerror=alert(1)>", "seguro", "otra"],
+      "answer": "<img src=x onerror=alert(1)>",
+      "expected": "seguro"
+    }
+  ]
+}

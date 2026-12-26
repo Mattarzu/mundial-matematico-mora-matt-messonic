@@ -1,0 +1,9 @@
+{
+  "id": "session-nan",
+  "timerMs": 120000,
+  "timerLimitMs": 600000,
+  "score": "NaN",
+  "records": [
+    {"id": "Q1", "score": "NaN", "attempts": 1, "hints": 0, "elapsedMs": 8000}
+  ]
+}

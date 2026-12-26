@@ -12,6 +12,18 @@ Sin dependencias externas:
 node --test tests/*.test.mjs
 ```
 
+## Verificador de integridad (offline)
+
+CLI determinista para auditar bancos de desafíos y sesiones, sin red ni navegador:
+
+```bash
+node tools/verify-math-integrity.mjs
+node tools/verify-math-integrity.mjs --bank tests/fixtures/math-integrity/valid-bank.json --format markdown
+node tools/verify-math-integrity.mjs --baseline report.json --fail-on-regression --format html --out audit.html
+```
+
+Códigos de salida: `0` limpio, `1` violación o regresión, `2` entrada inválida. Detalle en [`docs/math-integrity.md`](docs/math-integrity.md).
+
 ## Publicación en GitHub Pages
 
 1. Abrí **Settings → Pages** en este repositorio.

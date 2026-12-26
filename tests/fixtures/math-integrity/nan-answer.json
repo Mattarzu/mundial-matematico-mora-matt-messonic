@@ -1,0 +1,15 @@
+{
+  "id": "fixture-nan-answer",
+  "kind": "generic",
+  "questions": [
+    {
+      "id": "N1",
+      "type": "number",
+      "world": "demo",
+      "difficulty": 1,
+      "prompt": "Resultado inválido",
+      "answer": "NaN",
+      "expected": 4
+    }
+  ]
+}
